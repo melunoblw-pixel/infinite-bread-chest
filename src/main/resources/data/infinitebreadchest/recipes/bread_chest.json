@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["PPP", "PBP", "PPP"],
+  "key": {
+    "P": { "item": "minecraft:spruce_planks" },
+    "B": { "item": "minecraft:bread" }
+  },
+  "result": { "item": "infinitebreadchest:bread_chest" }
+}

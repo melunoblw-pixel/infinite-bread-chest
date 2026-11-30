@@ -11,6 +11,7 @@ public class InfiniteBreadChest {
     public InfiniteBreadChest() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModBlocks.BLOCKS.register(bus);
+        ModBlocks.ITEMS.register(bus);
         ModBlockEntities.BLOCK_ENTITY_TYPES.register(bus);
     }
 }

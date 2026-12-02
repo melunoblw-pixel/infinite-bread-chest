@@ -6,7 +6,7 @@ plugins {
 }
 
 group = 'se.modding.infinitebreadchest'
-version = '1.0.0'
+version = '1.1.0'
 base { archivesName = 'infinitebreadchest' }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
@@ -25,8 +25,13 @@ minecraft {
     }
 }
 
+repositories {
+    maven { url = 'https://www.cursemaven.com' }
+}
+
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+    compileOnly fg.deobf('curse.maven:projecte-226410:4901951')
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -36,7 +41,7 @@ tasks.named('processResources', ProcessResources).configure {
         mod_license: 'MIT',
         mod_version: project.version,
         mod_authors: 'You',
-        mod_description: 'A chest that stores an unlimited amount of bread.'
+        mod_description: 'A chest that stores unlimited bread and converts ProjectE EMC into bread.'
     ]
     inputs.properties replaceProperties
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {

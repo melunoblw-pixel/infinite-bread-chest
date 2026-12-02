@@ -5,5 +5,5 @@
   "gui.infinitebreadchest.deposit_bread": "Store bread",
   "gui.infinitebreadchest.deposit_emc": "Convert selected EMC",
   "gui.infinitebreadchest.stored_bread": "Stored bread: %s",
-  "gui.infinitebreadchest.stored_emc": "Stored EMC remainder: %s"
+  "gui.infinitebreadchest.stored_emc": "Total EMC deposited: %s"
 }

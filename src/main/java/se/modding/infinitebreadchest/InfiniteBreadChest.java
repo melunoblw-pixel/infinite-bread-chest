@@ -13,5 +13,6 @@ public class InfiniteBreadChest {
         ModBlocks.BLOCKS.register(bus);
         ModBlocks.ITEMS.register(bus);
         ModBlockEntities.BLOCK_ENTITY_TYPES.register(bus);
+        ModMenus.MENUS.register(bus);
     }
 }

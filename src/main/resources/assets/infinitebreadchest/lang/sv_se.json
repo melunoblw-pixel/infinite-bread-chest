@@ -1,4 +1,9 @@
 {
   "block.infinitebreadchest.bread_chest": "Brödkista",
-  "item.infinitebreadchest.bread_chest": "Brödkista"
+  "item.infinitebreadchest.bread_chest": "Brödkista",
+  "container.infinitebreadchest.bread_chest": "Oändlig brödkista",
+  "gui.infinitebreadchest.deposit_bread": "Lägg in bröd",
+  "gui.infinitebreadchest.deposit_emc": "Omvandla vald EMC",
+  "gui.infinitebreadchest.stored_bread": "Lagrade bröd: %s",
+  "gui.infinitebreadchest.stored_emc": "Sparad EMC-rest: %s"
 }

@@ -5,5 +5,5 @@
   "gui.infinitebreadchest.deposit_bread": "Lägg in bröd",
   "gui.infinitebreadchest.deposit_emc": "Omvandla vald EMC",
   "gui.infinitebreadchest.stored_bread": "Lagrade bröd: %s",
-  "gui.infinitebreadchest.stored_emc": "Sparad EMC-rest: %s"
+  "gui.infinitebreadchest.stored_emc": "Totalt insatt EMC: %s"
 }

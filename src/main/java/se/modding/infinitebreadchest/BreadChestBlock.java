@@ -1,7 +1,12 @@
 package se.modding.infinitebreadchest;
 
+import java.math.BigInteger;
+import moze_intel.projecte.api.capabilities.IKnowledgeProvider;
+import moze_intel.projecte.api.capabilities.PECapabilities;
+import moze_intel.projecte.api.proxy.IEMCProxy;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -86,8 +91,35 @@ public class BreadChestBlock extends BaseEntityBlock {
             return InteractionResult.CONSUME;
         }
 
+        // Normal empty-hand click: transfer the player's ProjectE EMC into the chest.
+        if (held.isEmpty() && hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer serverPlayer) {
+            long breadValue = IEMCProxy.INSTANCE.getValue(Items.BREAD);
+            if (breadValue <= 0) {
+                player.displayClientMessage(Component.literal("ProjectE has no EMC value for bread."), true);
+                return InteractionResult.CONSUME;
+            }
+
+            player.getCapability(PECapabilities.KNOWLEDGE_CAPABILITY).ifPresent((IKnowledgeProvider knowledge) -> {
+                BigInteger playerEmc = knowledge.getEmc();
+                if (playerEmc.signum() <= 0) {
+                    player.displayClientMessage(Component.literal("You do not have any EMC to deposit."), true);
+                    return;
+                }
+
+                // Transfer the full EMC balance into this chest.
+                knowledge.setEmc(BigInteger.ZERO);
+                long created = chest.addEmcAndConvert(playerEmc, breadValue);
+                knowledge.syncEmc(serverPlayer);
+
+                player.displayClientMessage(Component.literal("Deposited " + playerEmc
+                    + " EMC. Converted into " + created + " bread. Stored bread: "
+                    + chest.getBreadCount() + " | EMC left in chest: " + chest.getStoredEmc()), true);
+            });
+            return InteractionResult.CONSUME;
+        }
+
         player.displayClientMessage(Component.literal("Bread stored: " + chest.getBreadCount()
-            + " | Hold bread to add, sneak-click to deposit all"), true);
+            + " | Hold bread to add, sneak-click to deposit all, empty-hand click to deposit all EMC"), true);
         return InteractionResult.CONSUME;
     }
 }

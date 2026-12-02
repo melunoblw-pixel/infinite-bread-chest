@@ -57,30 +57,33 @@ public class BreadChestMenu extends AbstractContainerMenu {
             addSlot(new Slot(inventory, col, 8 + col * 18, 203));
         }
 
-        addDataSlot(new DataSlot() {
-            @Override public int get() { return chest == null ? (int) clientBreadCount : (int) chest.getBreadCount(); }
-            @Override public void set(int value) {
-                clientBreadCount = (clientBreadCount & 0xffffffff00000000L) | Integer.toUnsignedLong(value);
-            }
-        });
-        addDataSlot(new DataSlot() {
-            @Override public int get() { return chest == null ? (int) (clientBreadCount >>> 32) : (int) (chest.getBreadCount() >>> 32); }
-            @Override public void set(int value) {
-                clientBreadCount = (clientBreadCount & 0xffffffffL) | ((long) value << 32);
-            }
-        });
-        addDataSlot(new DataSlot() {
-            @Override public int get() { return chest == null ? (int) clientStoredEmc : chest.getStoredEmc().intValue(); }
-            @Override public void set(int value) {
-                clientStoredEmc = (clientStoredEmc & 0xffffffff00000000L) | Integer.toUnsignedLong(value);
-            }
-        });
-        addDataSlot(new DataSlot() {
-            @Override public int get() { return chest == null ? (int) (clientStoredEmc >>> 32) : (int) (chest.getStoredEmc().longValue() >>> 32); }
-            @Override public void set(int value) {
-                clientStoredEmc = (clientStoredEmc & 0xffffffffL) | ((long) value << 32);
-            }
-        });
+        // DataSlot transmits 16 bits, so split each long into four synchronized pieces.
+        for (int part = 0; part < 4; part++) {
+            final int shift = part * 16;
+            addDataSlot(new DataSlot() {
+                @Override public int get() {
+                    long value = chest == null ? clientBreadCount : chest.getBreadCount();
+                    return (int) ((value >>> shift) & 0xFFFFL);
+                }
+                @Override public void set(int value) {
+                    long mask = 0xFFFFL << shift;
+                    clientBreadCount = (clientBreadCount & ~mask) | (((long) value & 0xFFFFL) << shift);
+                }
+            });
+        }
+        for (int part = 0; part < 4; part++) {
+            final int shift = part * 16;
+            addDataSlot(new DataSlot() {
+                @Override public int get() {
+                    long value = chest == null ? clientStoredEmc : chest.getStoredEmc().longValue();
+                    return (int) ((value >>> shift) & 0xFFFFL);
+                }
+                @Override public void set(int value) {
+                    long mask = 0xFFFFL << shift;
+                    clientStoredEmc = (clientStoredEmc & ~mask) | (((long) value & 0xFFFFL) << shift);
+                }
+            });
+        }
     }
 
     public long getBreadCount() {
@@ -95,8 +98,8 @@ public class BreadChestMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return chest != null && chest.getBlockPos().equals(pos)
-            && player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64.0;
+        return chest == null || (chest.getBlockPos().equals(pos)
+            && player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64.0);
     }
 
     @Override

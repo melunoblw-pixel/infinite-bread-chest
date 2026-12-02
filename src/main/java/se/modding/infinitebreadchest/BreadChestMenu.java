@@ -23,7 +23,7 @@ public class BreadChestMenu extends AbstractContainerMenu {
     private final BlockPos pos;
     private final SimpleContainer input = new SimpleContainer(1);
     private long clientBreadCount;
-    private long clientStoredEmc;
+    private long clientTotalEmc;
 
     public BreadChestMenu(int containerId, Inventory inventory, FriendlyByteBuf data) {
         this(containerId, inventory, data.readBlockPos());
@@ -75,12 +75,12 @@ public class BreadChestMenu extends AbstractContainerMenu {
             final int shift = part * 16;
             addDataSlot(new DataSlot() {
                 @Override public int get() {
-                    long value = chest == null ? clientStoredEmc : chest.getStoredEmc().longValue();
+                    long value = chest == null ? clientTotalEmc : chest.getTotalEmcDeposited();
                     return (int) ((value >>> shift) & 0xFFFFL);
                 }
                 @Override public void set(int value) {
                     long mask = 0xFFFFL << shift;
-                    clientStoredEmc = (clientStoredEmc & ~mask) | (((long) value & 0xFFFFL) << shift);
+                    clientTotalEmc = (clientTotalEmc & ~mask) | (((long) value & 0xFFFFL) << shift);
                 }
             });
         }
@@ -93,7 +93,7 @@ public class BreadChestMenu extends AbstractContainerMenu {
     }
 
     public long getStoredEmc() {
-        return clientStoredEmc;
+        return clientTotalEmc;
     }
 
     public int getInputBreadCount() { return input.getItem(0).getCount(); }

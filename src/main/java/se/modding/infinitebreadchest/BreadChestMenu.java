@@ -86,12 +86,14 @@ public class BreadChestMenu extends AbstractContainerMenu {
         }
     }
 
+    // The screen runs on the client. Always read the synchronized DataSlot values here;
+    // the client-side block entity itself does not contain the authoritative server counters.
     public long getBreadCount() {
-        return chest == null ? clientBreadCount : chest.getBreadCount();
+        return clientBreadCount;
     }
 
     public long getStoredEmc() {
-        return chest == null ? clientStoredEmc : chest.getStoredEmc().longValue();
+        return clientStoredEmc;
     }
 
     public int getInputBreadCount() { return input.getItem(0).getCount(); }

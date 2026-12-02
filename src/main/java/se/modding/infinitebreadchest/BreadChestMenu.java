@@ -26,8 +26,12 @@ public class BreadChestMenu extends AbstractContainerMenu {
     private long clientStoredEmc;
 
     public BreadChestMenu(int containerId, Inventory inventory, FriendlyByteBuf data) {
-        this(containerId, inventory, data.readBlockPos(),
-            inventory.player.level().getBlockEntity(data.readBlockPos()) instanceof BreadChestBlockEntity be ? be : null);
+        this(containerId, inventory, data.readBlockPos());
+    }
+
+    public BreadChestMenu(int containerId, Inventory inventory, BlockPos pos) {
+        this(containerId, inventory, pos,
+            inventory.player.level().getBlockEntity(pos) instanceof BreadChestBlockEntity be ? be : null);
     }
 
     public BreadChestMenu(int containerId, Inventory inventory, BlockPos pos, BreadChestBlockEntity chest) {

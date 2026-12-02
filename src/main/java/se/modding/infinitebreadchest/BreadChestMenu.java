@@ -101,7 +101,7 @@ public class BreadChestMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int buttonId) {
-        if (chest == null || player.level().isClientSide) return true;
+        if (chest == null || player.level().isClientSide || !stillValid(player)) return true;
 
         if (buttonId == 0) {
             ItemStack bread = input.removeItemNoUpdate(0);
